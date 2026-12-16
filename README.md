@@ -6,6 +6,45 @@
 
 ---
 
+## Compatibility
+
+This fork is currently configured and intended for:
+
+| Component | Version |
+| --- | --- |
+| Minecraft | 1.20.1 |
+| Voxy | 0.2.14-alpha unofficial 1.20.1 fork |
+| Fabric Loader | 0.16.10 or newer |
+| Fabric API | 0.92.2+1.20.1 |
+| Java | 21 |
+
+The patch is compatible with Minecraft `~1.20.1` and declares Java 21 as a requirement.
+
+> **Voxy compatibility note:** Voxy does not officially support Minecraft 1.20.1. The jar used to build and test this patch is an unofficial Voxy 0.2.14-alpha fork adapted for 1.20.1. It is not the official Voxy release and is not endorsed or supported by the original Voxy creator.
+
+---
+
+## Fork Changes
+
+This fork updates the original project for Minecraft 1.20.1 and the unofficial Voxy 0.2.14-alpha fork adapted for 1.20.1.
+
+The main changes are:
+
+* Set the Minecraft dependency to `1.20.1`.
+* Set the Fabric Loader dependency to `0.16.10`.
+* Set the Loom plugin version to `1.14-SNAPSHOT`.
+* Set the Fabric API dependency to `0.92.2+1.20.1`.
+* Changed the mod version to `1.0.0-1.20.1`.
+* Set Java source and target compatibility to Java 21.
+* Added a local `libs` directory as a Gradle flat directory repository.
+* Replaced the separate `voxy-amd-patch` project dependency with `libs/voxy-1.20.1.jar`.
+* Removed the separate `voxy-amd-patch` entry from `settings.gradle`.
+* Increased the Gradle JVM heap limit to 2 GB.
+* Updated the Fabric mod metadata to require Minecraft 1.20.1 and Fabric Loader 0.16.10 or newer.
+* Preserved the AMD shader fix that changes zero or near-zero depth values to `1.0f` after Voxy shader parsing.
+
+---
+
 ## Important Disclaimer
 
 **This is an UNOFFICIAL patch.**
@@ -45,10 +84,34 @@ The community has reported successful tests on the following GPU architectures:
 ## Installation
 
 1.  Ensure you have installed the appropriate mod loader (Fabric) for your Minecraft version.
-2.  Download and install the **official Voxy mod** from its official source.
+2.  Install the unofficial Voxy **0.2.14-alpha** fork adapted for Minecraft 1.20.1.
 3.  Download the latest release of `AMD-Patch-for-Voxy.jar` from the [Releases page](../../releases) of this repository.
-4.  Place **both** the official Voxy jar AND this patch jar into your `.minecraft/mods` folder.
+4.  Place **both** the unofficial Voxy 1.20.1 fork jar and this patch jar into your `.minecraft/mods` folder.
 5.  Launch the game.
+
+Make sure you are using Minecraft 1.20.1. This build is not intended for other Minecraft versions.
+
+## Building from Source
+
+Requirements:
+
+* JDK 21
+* Internet access for Gradle dependencies
+* The unofficial Voxy 0.2.14-alpha fork adapted for Minecraft 1.20.1
+
+Place the Voxy jar at:
+
+```text
+libs/voxy-1.20.1.jar
+```
+
+Build the patch with:
+
+```powershell
+.\gradlew.bat build
+```
+
+The generated patch jar will be in `build/libs/`.
 
 ## Contributing
 
