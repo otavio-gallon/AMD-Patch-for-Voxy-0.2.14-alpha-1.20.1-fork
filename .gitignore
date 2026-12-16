@@ -7,4 +7,4 @@ out/
 *.iws
 *.iml
 .idea/
-.jar
+libs/*.jar
