@@ -132,8 +132,8 @@ This project is licensed under the **GNU General Public License v3.0 (GPLv3)**.
 
 ## Credits
 
-* **Patch Author:** Marquinhos0550
-* **Voxy Original Creator:** MCRcortex (All rights to the original Voxy mod belong to him).
+* **Original Patch Creator:** Marquinhos0550 (original author; credit retained in this fork).
+* **Voxy Original Creator:** MCRcortex (all rights to the original Voxy mod belong to him).
 
 ---
 *Run with freedom.*
